@@ -256,8 +256,9 @@
             <p data-i18n="demo.lead">
               Datos simulados en memoria. Al recargar la página, la demo vuelve a su estado inicial.
             </p>
+            <p class="lang-note" data-i18n="demo.langNote"></p>
           </header>
-          <div class="tabs demo" data-tabs>
+          <div class="tabs demo" data-tabs lang="es">
             <div class="tab-list" role="tablist" aria-label="Perfil de la demo">
               <button
                 role="tab"
@@ -398,11 +399,19 @@
                       </p>
                     </div>
                     <div class="actions">
-                      <button class="btn btn-secondary" type="button" id="simulate-btn" disabled>
-                        Simular desviación
-                      </button>
                       <button class="btn btn-secondary" type="button" id="finish-btn" disabled>
                         Pausar / finalizar
+                      </button>
+                    </div>
+                    <div class="demo-controls" role="group" aria-labelledby="demo-controls-title">
+                      <p class="demo-controls-title" id="demo-controls-title">
+                        Controles de la demo · no forman parte del producto
+                      </p>
+                      <p class="muted">
+                        En la plataforma real, EdgeWatch detecta la desviación de forma automática.
+                      </p>
+                      <button class="btn btn-secondary" type="button" id="simulate-btn" disabled>
+                        Simular desviación
                       </button>
                     </div>
                     <form class="inline-form" id="finish-form" hidden novalidate>
@@ -718,7 +727,7 @@
                         Compartir con el cliente
                       </button>
                       <button class="btn btn-secondary" type="button" id="download-btn">
-                        Descargar PDF
+                        Imprimir o guardar PDF
                       </button>
                     </div>
                   </article>

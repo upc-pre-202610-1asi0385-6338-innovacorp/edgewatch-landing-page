@@ -5,11 +5,11 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 function showToast(text, kind = 'warn', action = null) {
-  // Alerts (warn) stay until the user closes them (WCAG 2.2.1 · Timing adjustable).
-  // Confirmations (ok) close after 10 s and can also be closed or undone.
+  // Process alerts (kind 'alert') stay until the user closes them (WCAG 2.2.1 · Timing adjustable).
+  // Warnings and confirmations close after 10 s and can also be closed or undone.
   const toast = document.createElement('div');
   toast.className = `toast ${kind}`;
-  toast.setAttribute('role', kind === 'warn' ? 'alert' : 'status');
+  toast.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
   const msg = document.createElement('p');
   msg.textContent = text;
   toast.appendChild(msg);
@@ -35,7 +35,7 @@ function showToast(text, kind = 'warn', action = null) {
   bar.appendChild(close);
   toast.appendChild(bar);
   $('#toasts').appendChild(toast);
-  if (kind === 'ok') setTimeout(() => toast.remove(), 10000);
+  if (kind !== 'alert') setTimeout(() => toast.remove(), 10000);
 }
 
 function setFieldState(input, helpEl, message, ok = false) {
@@ -774,7 +774,7 @@ $('#simulate-btn').addEventListener('click', () => {
 function raiseAlert() {
   state.alertOpen = true;
   state.alerts += 1;
-  showToast('ALERTA · Presión de cámara 7.9 bar fuera de rango (6.8 – 7.6) · ' + state.session.of);
+  showToast('ALERTA · Presión de cámara 7.9 bar fuera de rango (6.8 – 7.6) · ' + state.session.of, 'alert');
   if ('Notification' in window && Notification.permission === 'granted')
     new Notification('EdgeWatch · ALERTA', { body: 'Presión de cámara fuera de rango' });
   $('#alert-text').innerHTML =

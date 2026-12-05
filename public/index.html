@@ -37,6 +37,7 @@
           <ul>
             <li><a href="#features" data-i18n="nav.features">Funciones</a></li>
             <li><a href="#segments" data-i18n="nav.benefits">Beneficios</a></li>
+            <li><a href="#video" data-i18n="nav.video">Video</a></li>
             <li><a href="#demo" data-i18n="nav.demo">Pruébalo</a></li>
             <li><a href="#pricing" data-i18n="nav.pricing">Planes</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
@@ -249,6 +250,27 @@
         </div>
       </section>
       <!-- Core user stories · interactive simulated demo -->
+      <section class="section" id="video" aria-labelledby="video-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="video-title" data-i18n="video.title">Conoce EdgeWatch en 2 minutos</h2>
+            <p data-i18n="video.lead">
+              Qué resuelve, cómo funciona en planta y qué evidencia recibe tu cliente.
+            </p>
+          </header>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/r3atRkIHq-0"
+              title="Video About the Product de EdgeWatch"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="demo" aria-labelledby="demo-title">
         <div class="container">
           <header class="section-head">
@@ -256,8 +278,9 @@
             <p data-i18n="demo.lead">
               Datos simulados en memoria. Al recargar la página, la demo vuelve a su estado inicial.
             </p>
+            <p class="lang-note" data-i18n="demo.langNote"></p>
           </header>
-          <div class="tabs demo" data-tabs>
+          <div class="tabs demo" data-tabs lang="es">
             <div class="tab-list" role="tablist" aria-label="Perfil de la demo">
               <button
                 role="tab"
@@ -330,15 +353,17 @@
                     </div>
                     <div class="field">
                       <label for="wo-input">Orden de trabajo (WO) *</label>
-                      <input id="wo-input" name="wo" class="mono" placeholder="WO-01582" required />
+                      <input id="wo-input" name="wo" class="mono" placeholder="WO-01582" required aria-describedby="wo-help" />
+                      <p class="help" id="wo-help" aria-live="polite"></p>
                     </div>
                     <div class="field">
                       <label for="component-input">Componente *</label>
-                      <select id="component-input" name="component" required>
+                      <select id="component-input" name="component" required aria-describedby="component-help">
                         <option value="">Selecciona un componente</option>
                         <option value="EB-7802">Eje de bomba · N/S EB-7802</option>
                         <option value="VS-1120">Vástago · N/S VS-1120</option>
                       </select>
+                      <p class="help" id="component-help" aria-live="polite"></p>
                     </div>
                     <button class="btn btn-primary btn-block" type="submit">Continuar</button>
                   </form>
@@ -396,11 +421,19 @@
                       </p>
                     </div>
                     <div class="actions">
-                      <button class="btn btn-secondary" type="button" id="simulate-btn" disabled>
-                        Simular desviación
-                      </button>
                       <button class="btn btn-secondary" type="button" id="finish-btn" disabled>
                         Pausar / finalizar
+                      </button>
+                    </div>
+                    <div class="demo-controls" role="group" aria-labelledby="demo-controls-title">
+                      <p class="demo-controls-title" id="demo-controls-title">
+                        Controles de la demo · no forman parte del producto
+                      </p>
+                      <p class="muted">
+                        En la plataforma real, EdgeWatch detecta la desviación de forma automática.
+                      </p>
+                      <button class="btn btn-secondary" type="button" id="simulate-btn" disabled>
+                        Simular desviación
                       </button>
                     </div>
                     <form class="inline-form" id="finish-form" hidden novalidate>
@@ -716,7 +749,7 @@
                         Compartir con el cliente
                       </button>
                       <button class="btn btn-secondary" type="button" id="download-btn">
-                        Descargar PDF
+                        Imprimir o guardar PDF
                       </button>
                     </div>
                   </article>

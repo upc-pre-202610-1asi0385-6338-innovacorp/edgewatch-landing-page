@@ -820,6 +820,31 @@ fieldset {
 .toast.ok {
   border-left-color: #6fd08c;
 }
+.toast p {
+  margin: 0;
+}
+.toast-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.toast-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-height: 32px;
+  font: 600 0.8125rem var(--font-body);
+  cursor: pointer;
+}
+.toast-btn:hover,
+.toast-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
 
 /* ==========================================================
    DEMO: LAYOUT AND OPERATOR SESSION
@@ -903,6 +928,71 @@ fieldset {
 }
 .params tr.row-warn td {
   background: var(--warn-bg);
+}
+.demo-controls {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--neutral-bg);
+}
+.demo-controls-title {
+  margin: 0 0 4px;
+  font: 600 0.75rem var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+.demo-controls .muted {
+  margin: 0 0 10px;
+}
+.lang-note:empty {
+  display: none;
+}
+.lang-note {
+  font-weight: 600;
+  color: var(--amber-text);
+}
+/* Live parameters as cards on small screens (readable with gloves or at a distance) */
+@media (max-width: 560px) {
+  #live-card .params thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  #live-card .params,
+  #live-card .params tbody,
+  #live-card .params tr,
+  #live-card .params th,
+  #live-card .params td {
+    display: block;
+    width: 100%;
+  }
+  #live-card .params tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  #live-card .params tbody th {
+    border-top: 0;
+    padding: 0 0 6px;
+    font-size: 0.9375rem;
+  }
+  #live-card .params td {
+    border-top: 0;
+    padding: 2px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9375rem;
+  }
+  #live-card .params td::before {
+    content: attr(data-label);
+    font: 500 0.8125rem var(--font-body);
+    color: var(--text-2);
+  }
 }
 .trend {
   margin-top: 16px;
@@ -1192,4 +1282,25 @@ fieldset {
     width: 100%;
     box-shadow: none;
   }
+}
+
+/* ==========================================================
+   VIDEO ABOUT THE PRODUCT
+   ========================================================== */
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy-dark);
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.12);
+}
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

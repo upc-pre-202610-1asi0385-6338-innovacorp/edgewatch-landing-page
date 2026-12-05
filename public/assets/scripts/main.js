@@ -4,12 +4,38 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-function showToast(text, kind = 'warn') {
+function showToast(text, kind = 'warn', action = null) {
+  // Process alerts (kind 'alert') stay until the user closes them (WCAG 2.2.1 · Timing adjustable).
+  // Warnings and confirmations close after 10 s and can also be closed or undone.
   const toast = document.createElement('div');
   toast.className = `toast ${kind}`;
-  toast.textContent = text;
+  toast.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+  const msg = document.createElement('p');
+  msg.textContent = text;
+  toast.appendChild(msg);
+  const bar = document.createElement('div');
+  bar.className = 'toast-actions';
+  if (action) {
+    const undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'toast-btn';
+    undo.textContent = action.label;
+    undo.addEventListener('click', () => {
+      action.run();
+      toast.remove();
+    });
+    bar.appendChild(undo);
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'toast-btn';
+  close.setAttribute('aria-label', 'Cerrar aviso');
+  close.textContent = 'Cerrar';
+  close.addEventListener('click', () => toast.remove());
+  bar.appendChild(close);
+  toast.appendChild(bar);
   $('#toasts').appendChild(toast);
-  setTimeout(() => toast.remove(), 5000);
+  if (kind !== 'alert') setTimeout(() => toast.remove(), 10000);
 }
 
 function setFieldState(input, helpEl, message, ok = false) {
@@ -31,7 +57,10 @@ const translations = {
     skip: 'Skip to content',
     'nav.features': 'Features',
     'nav.benefits': 'Benefits',
+    'nav.video': 'Video',
     'nav.demo': 'Try it',
+    'video.title': 'Meet EdgeWatch in 2 minutes',
+    'video.lead': 'What it solves, how it works on the shop floor and what evidence your client gets.',
     'nav.pricing': 'Pricing',
     'nav.contact': 'Contact',
     'cta.demo': 'Request a demo',
@@ -74,6 +103,7 @@ const translations = {
     'seg.mine.b3': 'Get notified before end of life and request reviews.',
     'demo.title': 'Try it: interactive demo',
     'demo.lead': 'Simulated in-memory data. Reloading the page resets the demo.',
+    'demo.langNote': 'The interactive demo is available in Spanish only.',
     'demo.op': 'HVOF operator',
     'demo.qa': 'Quality',
     'demo.ao': 'Asset Owner',
@@ -609,10 +639,11 @@ $('#session-form').addEventListener('submit', (e) => {
   const order = validateOrder();
   const wo = $('#wo-input'),
     comp = $('#component-input');
-  setFieldState(wo, null, wo.value.trim() ? '' : 'x');
-  setFieldState(comp, null, comp.value ? '' : 'x');
+  setFieldState(wo, $('#wo-help'), wo.value.trim() ? '' : 'Ingresa la WO.');
+  setFieldState(comp, $('#component-help'), comp.value ? '' : 'Selecciona un componente.');
   if (!order || !wo.value.trim() || !comp.value) {
     showToast('Completa los campos obligatorios para continuar.');
+    $('#session-form .is-invalid').focus();
     return;
   }
   if (state.session) {
@@ -649,6 +680,8 @@ function startSession() {
   $('#session-form').hidden = false;
   $('#session-form').reset();
   setFieldState(ofInput, $('#of-help'), '');
+  setFieldState($('#wo-input'), $('#wo-help'), '');
+  setFieldState($('#component-input'), $('#component-help'), '');
   $('#simulate-btn').disabled = false;
   $('#finish-btn').disabled = false;
   $('#trend-param').innerHTML = demoData.parameters
@@ -671,7 +704,7 @@ function tick() {
     if (hist.length > 30) hist.shift();
     const [lo, hi] = p.id === 'pressure' ? state.pressureRange : [p.min, p.max];
     const status = v > hi || v < lo ? 'ALERTA' : 'NOMINAL';
-    return `<tr class="${status === 'ALERTA' ? 'row-warn' : ''}"><th scope="row">${p.name}</th><td class="mono">${fmt(v, p.decimals)} ${p.unit}</td><td class="mono">${p.min ? fmt(lo, p.decimals) + '–' : '≤ '}${fmt(hi, p.decimals)}</td><td>${chip(status)}</td></tr>`;
+    return `<tr class="${status === 'ALERTA' ? 'row-warn' : ''}"><th scope="row">${p.name}</th><td class="mono" data-label="Valor">${fmt(v, p.decimals)} ${p.unit}</td><td class="mono" data-label="Rango PCR">${p.min ? fmt(lo, p.decimals) + '–' : '≤ '}${fmt(hi, p.decimals)}</td><td data-label="Estado">${chip(status)}</td></tr>`;
   });
   $('#params-body').innerHTML = rows.join('');
   const mm = String(Math.floor(s.seconds / 60)).padStart(2, '0'),
@@ -745,7 +778,7 @@ $('#simulate-btn').addEventListener('click', () => {
 function raiseAlert() {
   state.alertOpen = true;
   state.alerts += 1;
-  showToast('ALERTA · Presión de cámara 7.9 bar fuera de rango (6.8 – 7.6) · ' + state.session.of);
+  showToast('ALERTA · Presión de cámara 7.9 bar fuera de rango (6.8 – 7.6) · ' + state.session.of, 'alert');
   if ('Notification' in window && Notification.permission === 'granted')
     new Notification('EdgeWatch · ALERTA', { body: 'Presión de cámara fuera de rango' });
   $('#alert-text').innerHTML =
@@ -755,7 +788,13 @@ function raiseAlert() {
 }
 $('#review-btn').addEventListener('click', () => {
   $('#alert-chip').outerHTML = `<span class="chip chip-ok" id="alert-chip">REVISADA</span>`;
-  showToast('Alerta AL-0417 marcada como revisada.', 'ok');
+  showToast('Alerta AL-0417 marcada como revisada.', 'ok', {
+    label: 'Deshacer',
+    run: () => {
+      $('#alert-chip').outerHTML = `<span class="chip chip-warn" id="alert-chip">ALERTA</span>`;
+      showToast('Se deshizo la revisión. La alerta AL-0417 sigue abierta.', 'ok');
+    },
+  });
 });
 $('#diagnosis-btn').addEventListener('click', () => {
   $('#causes').innerHTML = demoData.causes
@@ -987,6 +1026,7 @@ $('#share-btn').addEventListener('click', () => {
   showToast(`RT-0215 compartido con el contacto de ${p.client}. Lo verá en su portal.`, 'ok');
 });
 $('#download-btn').addEventListener('click', () => {
+  showToast('Se abrirá la ventana de impresión. Elige «Guardar como PDF» para descargar el archivo.', 'ok');
   const prev = $('#doc-preview');
   prev.classList.add('print-target');
   window.print();

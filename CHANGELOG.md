@@ -3,6 +3,26 @@
 All notable changes to this project are documented in this file, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-04
+
+### Added
+
+- Embedded About the Product video in a new "Video" section linked from the menu.
+- Notice in English that the interactive demo is available in Spanish only; the demo declares `lang="es"`.
+- Undo action after marking an alert as reviewed.
+
+### Fixed
+
+Findings from the heuristic evaluation (report section 6.2.3):
+
+- #1 WO and component fields show a specific error message linked with `aria-describedby`.
+- #2 Language switch no longer leaves the demo unexplained in English.
+- #3 Process alerts stay on screen until closed; every notification has a close button.
+- #4 "Marcar como revisada" can be undone.
+- #5 "Descargar PDF" renamed to "Imprimir o guardar PDF", with a hint before the print dialog.
+- #6 Live parameters show as one card per parameter below 560 px.
+- #8 "Simular desviación" moved to a separate "Controles de la demo" box.
+
 ## [1.1.0] - 2026-11-15
 
 ### Changed

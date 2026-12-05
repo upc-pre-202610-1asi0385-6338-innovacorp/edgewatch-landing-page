@@ -100,6 +100,7 @@ const translations = {
     'seg.mine.b3': 'Get notified before end of life and request reviews.',
     'demo.title': 'Try it: interactive demo',
     'demo.lead': 'Simulated in-memory data. Reloading the page resets the demo.',
+    'demo.langNote': 'The interactive demo is available in Spanish only.',
     'demo.op': 'HVOF operator',
     'demo.qa': 'Quality',
     'demo.ao': 'Asset Owner',
@@ -700,7 +701,7 @@ function tick() {
     if (hist.length > 30) hist.shift();
     const [lo, hi] = p.id === 'pressure' ? state.pressureRange : [p.min, p.max];
     const status = v > hi || v < lo ? 'ALERTA' : 'NOMINAL';
-    return `<tr class="${status === 'ALERTA' ? 'row-warn' : ''}"><th scope="row">${p.name}</th><td class="mono">${fmt(v, p.decimals)} ${p.unit}</td><td class="mono">${p.min ? fmt(lo, p.decimals) + '–' : '≤ '}${fmt(hi, p.decimals)}</td><td>${chip(status)}</td></tr>`;
+    return `<tr class="${status === 'ALERTA' ? 'row-warn' : ''}"><th scope="row">${p.name}</th><td class="mono" data-label="Valor">${fmt(v, p.decimals)} ${p.unit}</td><td class="mono" data-label="Rango PCR">${p.min ? fmt(lo, p.decimals) + '–' : '≤ '}${fmt(hi, p.decimals)}</td><td data-label="Estado">${chip(status)}</td></tr>`;
   });
   $('#params-body').innerHTML = rows.join('');
   const mm = String(Math.floor(s.seconds / 60)).padStart(2, '0'),
@@ -1022,6 +1023,7 @@ $('#share-btn').addEventListener('click', () => {
   showToast(`RT-0215 compartido con el contacto de ${p.client}. Lo verá en su portal.`, 'ok');
 });
 $('#download-btn').addEventListener('click', () => {
+  showToast('Se abrirá la ventana de impresión. Elige «Guardar como PDF» para descargar el archivo.', 'ok');
   const prev = $('#doc-preview');
   prev.classList.add('print-target');
   window.print();

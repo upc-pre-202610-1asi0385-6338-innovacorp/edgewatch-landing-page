@@ -330,15 +330,17 @@
                     </div>
                     <div class="field">
                       <label for="wo-input">Orden de trabajo (WO) *</label>
-                      <input id="wo-input" name="wo" class="mono" placeholder="WO-01582" required />
+                      <input id="wo-input" name="wo" class="mono" placeholder="WO-01582" required aria-describedby="wo-help" />
+                      <p class="help" id="wo-help" aria-live="polite"></p>
                     </div>
                     <div class="field">
                       <label for="component-input">Componente *</label>
-                      <select id="component-input" name="component" required>
+                      <select id="component-input" name="component" required aria-describedby="component-help">
                         <option value="">Selecciona un componente</option>
                         <option value="EB-7802">Eje de bomba · N/S EB-7802</option>
                         <option value="VS-1120">Vástago · N/S VS-1120</option>
                       </select>
+                      <p class="help" id="component-help" aria-live="polite"></p>
                     </div>
                     <button class="btn btn-primary btn-block" type="submit">Continuar</button>
                   </form>

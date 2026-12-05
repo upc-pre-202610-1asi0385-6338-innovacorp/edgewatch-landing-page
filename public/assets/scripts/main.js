@@ -609,10 +609,11 @@ $('#session-form').addEventListener('submit', (e) => {
   const order = validateOrder();
   const wo = $('#wo-input'),
     comp = $('#component-input');
-  setFieldState(wo, null, wo.value.trim() ? '' : 'x');
-  setFieldState(comp, null, comp.value ? '' : 'x');
+  setFieldState(wo, $('#wo-help'), wo.value.trim() ? '' : 'Ingresa la WO.');
+  setFieldState(comp, $('#component-help'), comp.value ? '' : 'Selecciona un componente.');
   if (!order || !wo.value.trim() || !comp.value) {
     showToast('Completa los campos obligatorios para continuar.');
+    $('#session-form .is-invalid').focus();
     return;
   }
   if (state.session) {
@@ -649,6 +650,8 @@ function startSession() {
   $('#session-form').hidden = false;
   $('#session-form').reset();
   setFieldState(ofInput, $('#of-help'), '');
+  setFieldState($('#wo-input'), $('#wo-help'), '');
+  setFieldState($('#component-input'), $('#component-help'), '');
   $('#simulate-btn').disabled = false;
   $('#finish-btn').disabled = false;
   $('#trend-param').innerHTML = demoData.parameters

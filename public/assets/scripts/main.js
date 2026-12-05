@@ -4,12 +4,38 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-function showToast(text, kind = 'warn') {
+function showToast(text, kind = 'warn', action = null) {
+  // Alerts (warn) stay until the user closes them (WCAG 2.2.1 · Timing adjustable).
+  // Confirmations (ok) close after 10 s and can also be closed or undone.
   const toast = document.createElement('div');
   toast.className = `toast ${kind}`;
-  toast.textContent = text;
+  toast.setAttribute('role', kind === 'warn' ? 'alert' : 'status');
+  const msg = document.createElement('p');
+  msg.textContent = text;
+  toast.appendChild(msg);
+  const bar = document.createElement('div');
+  bar.className = 'toast-actions';
+  if (action) {
+    const undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'toast-btn';
+    undo.textContent = action.label;
+    undo.addEventListener('click', () => {
+      action.run();
+      toast.remove();
+    });
+    bar.appendChild(undo);
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'toast-btn';
+  close.setAttribute('aria-label', 'Cerrar aviso');
+  close.textContent = 'Cerrar';
+  close.addEventListener('click', () => toast.remove());
+  bar.appendChild(close);
+  toast.appendChild(bar);
   $('#toasts').appendChild(toast);
-  setTimeout(() => toast.remove(), 5000);
+  if (kind === 'ok') setTimeout(() => toast.remove(), 10000);
 }
 
 function setFieldState(input, helpEl, message, ok = false) {
@@ -758,7 +784,13 @@ function raiseAlert() {
 }
 $('#review-btn').addEventListener('click', () => {
   $('#alert-chip').outerHTML = `<span class="chip chip-ok" id="alert-chip">REVISADA</span>`;
-  showToast('Alerta AL-0417 marcada como revisada.', 'ok');
+  showToast('Alerta AL-0417 marcada como revisada.', 'ok', {
+    label: 'Deshacer',
+    run: () => {
+      $('#alert-chip').outerHTML = `<span class="chip chip-warn" id="alert-chip">ALERTA</span>`;
+      showToast('Se deshizo la revisión. La alerta AL-0417 sigue abierta.', 'ok');
+    },
+  });
 });
 $('#diagnosis-btn').addEventListener('click', () => {
   $('#causes').innerHTML = demoData.causes
